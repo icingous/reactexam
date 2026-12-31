@@ -13,7 +13,7 @@ const MoviePage = () => {
 
   return (
     <div
-      className="flex-1 flex flex-col flex bg-cover bg-center bg-no-repeat"
+      className="flex-1 flex flex-col bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage: `url(https://image.tmdb.org/t/p/original${backdrop_path})`,
       }}

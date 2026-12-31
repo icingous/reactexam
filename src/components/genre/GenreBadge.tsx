@@ -11,6 +11,7 @@ const GenreBadge: FC<GenreBadgeProps> = ({ genres, color: color, bgColor }) => {
     <div className="flex flex-wrap gap-0.5">
       {genres.map((genre) => (
         <div
+          key={genre}
           className="p-0.5 rounded-sm"
           style={{ color, background: bgColor }}
         >

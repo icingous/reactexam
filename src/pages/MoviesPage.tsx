@@ -13,7 +13,22 @@ const MoviesPage = () => {
   const { movies: movieService } = services;
   const ctx = useContext(MoviesContext);
   const { dispatch, page, genre, search } = ctx;
-  const [, setQuery] = useSearchParams();
+  const [query, setQuery] = useSearchParams();
+
+  useEffect(() => {
+    const _genre = query.get("genre");
+    const genre = _genre
+      ? isNaN(Number(_genre))
+        ? undefined
+        : +_genre
+      : undefined;
+    const page = Number(query.get("page") || 1);
+    const search = query.get("search") || undefined;
+
+    dispatch({ type: "QUERY_CHANGE", payload: { genre, page, search } });
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const values = Object.entries({ page, genre, search })
@@ -70,13 +85,6 @@ const MoviesPage = () => {
       });
     }
   }, [dispatch, data, genre, search]);
-
-  // const onClickMovie = useCallback(
-  //   (id: number) => {
-  //     dispatch({ type: "MOVIE", payload: id });
-  //   },
-  //   [dispatch],
-  // );
 
   if (error) {
     dispatch({

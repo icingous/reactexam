@@ -67,6 +67,14 @@ type MoviesContextRestoreLastSuccessAction = {
   type: "RESTORE_LAST_SUCCESS";
   payload: undefined;
 };
+type MoviesContextQueryChangeAction = {
+  type: "QUERY_CHANGE";
+  payload: {
+    page: number;
+    genre: number | undefined;
+    search: string | undefined;
+  };
+};
 
 type MoviesContextAction =
   | MoviesContextGenreAction
@@ -76,7 +84,8 @@ type MoviesContextAction =
   | MoviesContextIsLoadingAction
   | MoviesContextTotalsAction
   | MoviesContextLastSuccessAction
-  | MoviesContextRestoreLastSuccessAction;
+  | MoviesContextRestoreLastSuccessAction
+  | MoviesContextQueryChangeAction;
 
 const reducer = (
   state: MoviesContextType,
@@ -99,6 +108,8 @@ const reducer = (
       return { ...state, totals: payload };
     case "LAST_SUCCESS":
       return { ...state, lastSuccess: payload };
+    case "QUERY_CHANGE":
+      return { ...state, ...payload };
     case "RESTORE_LAST_SUCCESS": {
       const { lastSuccess } = state;
 

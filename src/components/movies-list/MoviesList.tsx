@@ -1,4 +1,4 @@
-import React, { type FC } from "react";
+import { type FC } from "react";
 import type { IMovie } from "../../models/IMovie";
 import MovieCard from "../movie-card/MovieCard";
 

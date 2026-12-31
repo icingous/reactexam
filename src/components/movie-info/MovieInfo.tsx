@@ -1,4 +1,4 @@
-import React, { Fragment, type FC } from "react";
+import { Fragment, type FC } from "react";
 import type { IMovie } from "../../models/IMovie";
 import { useQueryClient } from "@tanstack/react-query";
 import type { IGenre } from "../../models/IGenre";
