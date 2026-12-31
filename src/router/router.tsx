@@ -17,9 +17,12 @@ const router = createBrowserRouter([
         path: "movie/:id",
         element: <MoviePage />,
       },
+      {
+        path: "*",
+        element: <MoviesPage />,
+      },
     ],
   },
-  { path: "*", element: <MainLayout /> },
 ]);
 
 export default router;
