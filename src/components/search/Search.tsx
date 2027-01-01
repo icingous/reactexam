@@ -1,15 +1,12 @@
-import {
-  useCallback,
-  useContext,
-  useState,
-  type KeyboardEventHandler,
-} from "react";
-import MoviesContext from "../../contexts/movies-context/MoviesContext";
+import { useCallback, useState, type KeyboardEventHandler } from "react";
+import { useAppDispatch, actions, useAppSelector } from "../../store/store";
 
 const Search = () => {
   const [timerId, setTimerId] = useState<number>();
+  const search = useAppSelector((state) => state.search.search);
+  const dispatch = useAppDispatch();
+  const { setSearch } = actions;
 
-  const { dispatch, search } = useContext(MoviesContext);
   const onKeyDownHandler: KeyboardEventHandler<HTMLInputElement> = useCallback(
     (e) => {
       if (timerId) {
@@ -19,12 +16,12 @@ const Search = () => {
       const input = e.target as HTMLInputElement;
 
       const id = setTimeout(() => {
-        dispatch({ type: "SEARCH", payload: input.value });
+        dispatch(setSearch(input.value));
       }, 1500);
 
       setTimerId(id);
     },
-    [dispatch, timerId],
+    [dispatch, setSearch, timerId],
   );
 
   return (

@@ -2,12 +2,13 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
-import { MoviesContextProvider } from "./contexts/movies-context/MoviesContext.tsx";
+import { Provider } from "react-redux";
+import store from "./store/store.ts";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <MoviesContextProvider>
+    <Provider store={store}>
       <App />
-    </MoviesContextProvider>
+    </Provider>
   </StrictMode>,
 );

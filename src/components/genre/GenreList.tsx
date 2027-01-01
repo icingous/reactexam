@@ -2,11 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import services from "../../service/api.service";
 import { QUERY_KEYS } from "../../constants/queryKeys";
 import { useCallback, useEffect, type ChangeEvent } from "react";
-import { useContext } from "react";
-import MoviesContext from "../../contexts/movies-context/MoviesContext";
+import { useAppDispatch, useAppSelector, actions } from "../../store/store";
 
 const GenreList = () => {
-  const { dispatch, genre } = useContext(MoviesContext);
+  const dispatch = useAppDispatch();
+  const genre = useAppSelector((state) => state.search.genre);
+  const { setGenre, setIsLoading } = actions;
   const {
     data: genres,
     isLoading,
@@ -18,16 +19,16 @@ const GenreList = () => {
   });
 
   useEffect(() => {
-    dispatch({ type: "IS_LOADING", payload: isLoading });
-  }, [dispatch, isLoading]);
+    dispatch(setIsLoading(isLoading));
+  }, [dispatch, isLoading, setIsLoading]);
 
   const onChangeGenre = useCallback(
     (e: ChangeEvent<HTMLSelectElement>) => {
       const value = +e.target.value;
 
-      dispatch({ type: "GENRE", payload: value > 0 ? value : undefined });
+      dispatch(setGenre(value > 0 ? value : undefined));
     },
-    [dispatch],
+    [dispatch, setGenre],
   );
 
   if (error) {

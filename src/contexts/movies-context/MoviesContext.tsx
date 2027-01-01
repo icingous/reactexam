@@ -7,7 +7,6 @@ import {
 
 export type MoviesContextType = {
   genre?: number;
-  movie?: number;
   page: number;
   search?: string;
   isLoading: boolean;
@@ -26,11 +25,6 @@ const initialValue: MoviesContextType = {
 
 type MoviesContextGenreAction = {
   type: "GENRE";
-  payload: number | undefined;
-};
-
-type MoviesContextMovieAction = {
-  type: "MOVIE";
   payload: number | undefined;
 };
 
@@ -78,7 +72,6 @@ type MoviesContextQueryChangeAction = {
 
 type MoviesContextAction =
   | MoviesContextGenreAction
-  | MoviesContextMovieAction
   | MoviesContextPageAction
   | MoviesContextSearchAction
   | MoviesContextIsLoadingAction
@@ -96,8 +89,6 @@ const reducer = (
   switch (type) {
     case "GENRE":
       return { ...state, genre: payload ? payload : undefined };
-    case "MOVIE":
-      return { ...state, movie: payload };
     case "PAGE":
       return { ...state, page: payload };
     case "IS_LOADING":

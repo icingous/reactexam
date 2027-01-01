@@ -1,29 +1,29 @@
-import { useCallback, useContext } from "react";
-import MoviesContext from "../../contexts/movies-context/MoviesContext";
+import { useCallback } from "react";
+import { useAppDispatch, actions, useAppSelector } from "../../store/store";
 
 const Paginator = () => {
-  const { totals, dispatch } = useContext(MoviesContext);
+  const { setPage } = actions;
+  const totals = useAppSelector((state) => state.totals);
+  const page = useAppSelector((state) => state.search.page);
+  const dispatch = useAppDispatch();
 
   const goFirst = useCallback(() => {
-    dispatch({ type: "PAGE", payload: 1 });
-  }, [dispatch]);
-  const goPrev = useCallback(() => {
-    if (!totals) return;
+    dispatch(setPage(1));
+  }, [dispatch, setPage]);
 
-    dispatch({ type: "PAGE", payload: totals.page - 1 });
-  }, [dispatch, totals]);
+  const goPrev = useCallback(() => {
+    dispatch(setPage(page - 1));
+  }, [dispatch, page, setPage]);
 
   const goNext = useCallback(() => {
-    if (!totals) return;
-
-    dispatch({ type: "PAGE", payload: totals.page + 1 });
-  }, [dispatch, totals]);
+    dispatch(setPage(page + 1));
+  }, [dispatch, page, setPage]);
 
   const goLast = useCallback(() => {
     if (!totals) return;
 
-    dispatch({ type: "PAGE", payload: totals.pages });
-  }, [dispatch, totals]);
+    dispatch(setPage(totals.pages));
+  }, [dispatch, setPage, totals]);
 
   return (
     totals && (
@@ -31,29 +31,29 @@ const Paginator = () => {
         <button
           className="cursor-pointer hover:font-bold disabled:text-gray-300"
           onClick={goFirst}
-          disabled={totals.page === 1}
+          disabled={page === 1}
         >
           {"<<"}
         </button>
         <button
           className="cursor-pointer hover:font-bold disabled:text-gray-300"
           onClick={goPrev}
-          disabled={totals.page === 1}
+          disabled={page === 1}
         >
           {"<"}
         </button>
-        {totals.page}
+        {page}
         <button
           className="cursor-pointer hover:font-bold disabled:text-gray-300"
           onClick={goNext}
-          disabled={totals.page === totals.pages}
+          disabled={page === totals.pages}
         >
           {">"}
         </button>
         <button
           className="cursor-pointer hover:font-bold disabled:text-gray-300"
           onClick={goLast}
-          disabled={totals.page === totals.pages}
+          disabled={page === totals.pages}
         >
           {">>"}
         </button>

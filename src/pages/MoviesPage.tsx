@@ -1,19 +1,27 @@
 import { useCallback, useEffect } from "react";
 import services from "../service/api.service";
-
-import { useContext } from "react";
-import MoviesContext from "../contexts/movies-context/MoviesContext";
 import { QUERY_KEYS } from "../constants/queryKeys";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 import MoviesList from "../components/movies-list/MoviesList";
 import Header from "../components/header/Header";
+import { useAppDispatch, useAppSelector, actions } from "../store/store";
 
 const MoviesPage = () => {
   const { movies: movieService } = services;
-  const ctx = useContext(MoviesContext);
-  const { dispatch, page, genre, search } = ctx;
+  const dispatch = useAppDispatch();
+  const { page, genre, search, lastSuccessfulSearchParams } = useAppSelector(
+    (state) => state.search,
+  );
+
   const [query, setQuery] = useSearchParams();
+  const {
+    setIsLoading,
+    setPage,
+    setQuery: setQueryParams,
+    setTotals,
+    setLastSuccessfulSearchParams,
+  } = actions;
 
   useEffect(() => {
     const _genre = query.get("genre");
@@ -25,7 +33,7 @@ const MoviesPage = () => {
     const page = Number(query.get("page") || 1);
     const search = query.get("search") || undefined;
 
-    dispatch({ type: "QUERY_CHANGE", payload: { genre, page, search } });
+    dispatch(setQueryParams({ genre, page, search }));
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -42,10 +50,9 @@ const MoviesPage = () => {
     [genre, page, search, movieService],
   );
 
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, isFetching, error } = useQuery({
     queryKey: [QUERY_KEYS.MOVIES_KEY, page, genre, search],
     queryFn: fetcher,
-    staleTime: Infinity,
     select: (data) => {
       if (!search) return data;
 
@@ -62,36 +69,35 @@ const MoviesPage = () => {
   });
 
   useEffect(() => {
-    dispatch({ type: "IS_LOADING", payload: isLoading });
-  }, [dispatch, isLoading]);
+    dispatch(setIsLoading(isLoading || isFetching));
+  }, [dispatch, isLoading, setIsLoading, isFetching]);
 
   useEffect(() => {
     if (data) {
       const { total_pages, total_results, page } = data;
 
-      dispatch({ type: "PAGE", payload: page });
-      dispatch({
-        type: "TOTALS",
-        payload: {
-          page,
+      dispatch(setPage(page));
+      dispatch(
+        setTotals({
           pages: total_pages,
           results: total_results,
-        },
-      });
+        }),
+      );
 
-      dispatch({
-        type: "LAST_SUCCESS",
-        payload: { genre, page, search, isLoading: false },
-      });
+      dispatch(setLastSuccessfulSearchParams({ genre, page, search }));
     }
-  }, [dispatch, data, genre, search]);
+  }, [
+    dispatch,
+    data,
+    genre,
+    search,
+    setPage,
+    setTotals,
+    setLastSuccessfulSearchParams,
+  ]);
 
   if (error) {
-    dispatch({
-      type: "RESTORE_LAST_SUCCESS",
-      payload: undefined,
-    });
-
+    dispatch(setQueryParams(lastSuccessfulSearchParams || { page: 1 }));
     return <div>{String(error)}</div>;
   }
 

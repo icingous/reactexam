@@ -1,8 +1,7 @@
 import { Outlet, useLocation } from "react-router";
-import { useContext } from "react";
-import MoviesContext from "../contexts/movies-context/MoviesContext";
 import Loader from "../components/loader/Loader";
 import type { IMovie } from "../models/IMovie";
+import { useAppSelector } from "../store/store";
 
 const isMovie = (value: unknown): value is IMovie => {
   return (
@@ -12,7 +11,7 @@ const isMovie = (value: unknown): value is IMovie => {
 };
 
 const MainLayout = () => {
-  const { isLoading } = useContext(MoviesContext);
+  const { isLoading } = useAppSelector((state) => state.isLoading);
   const { state } = useLocation();
   const title = isMovie(state) ? `TMDB - ${state.title}` : "TMDB - Movies";
 

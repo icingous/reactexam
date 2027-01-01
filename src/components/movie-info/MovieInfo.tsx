@@ -48,11 +48,13 @@ const MovieInfo: FC<MovieInfoProps> = ({ movie }) => {
         <>
           <span className="text-right pr-1">genre</span>
           {genreBadges && (
-            <GenreBadge
-              genres={genreBadges}
-              bgColor="goldenrod"
-              color="white"
-            />
+            <div className="pl-1">
+              <GenreBadge
+                genres={genreBadges}
+                bgColor="goldenrod"
+                color="white"
+              />
+            </div>
           )}
         </>
         {Object.entries(rest).map(([key, value]) => (
@@ -63,12 +65,14 @@ const MovieInfo: FC<MovieInfoProps> = ({ movie }) => {
         ))}
         <>
           <span className="text-right pr-1 self-center">rating</span>
-          <ReactStarsRating
-            value={rating / 2}
-            primaryColor="goldenrod"
-            secondaryColor="grey"
-            readOnly
-          />
+          <div className="text-left pl-1">
+            <ReactStarsRating
+              value={rating / 2}
+              primaryColor="goldenrod"
+              secondaryColor="grey"
+              readOnly
+            />
+          </div>
         </>
       </div>
     </div>
